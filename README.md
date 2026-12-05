@@ -1,91 +1,92 @@
+[Español](README.es.md)
+
 # Ecommerce
 
-Ecommerce es una aplicación full-stack de comercio electrónico construida con **React Native (Expo)** para el frontend y **Strapi** como backend headless CMS. Permite la gestión de productos, usuarios, pedidos y cuenta con autenticación JWT, carrito persistente y búsqueda avanzada.
+Ecommerce is a full-stack e-commerce application built with **React Native (Expo)** for the frontend and **Strapi** as a headless CMS backend. It covers product, user, and order management, with JWT authentication, a persistent cart, and advanced search.
 
-## Características principales
+## Main features
 
-- **Frontend:** App móvil y web con Expo/React Native y soporte para Expo Router.
-- **Backend:** Strapi CMS con base de datos SQLite (desarrollo) y endpoints RESTful.
-- **Gestión de estado:** Context API para autenticación, carrito y búsqueda.
-- **Persistencia:** AsyncStorage para datos locales (carrito, sesión, historial).
-- **UI:** React Native Paper y componentes reutilizables.
-- **Autenticación:** JWT, expiración automática y manejo de sesión.
-- **Notificaciones:** Toasts para feedback al usuario.
+- **Frontend:** mobile and web app with Expo/React Native, with Expo Router support.
+- **Backend:** Strapi CMS with a SQLite database (development) and RESTful endpoints.
+- **State management:** Context API for authentication, cart, and search.
+- **Persistence:** AsyncStorage for local data (cart, session, history).
+- **UI:** React Native Paper and reusable components.
+- **Authentication:** JWT, automatic expiration, and session handling.
+- **Notifications:** toasts for user feedback.
 
-## Estructura del proyecto
+## Project structure
 
 ```
-├── app/         # Frontend Expo/React Native
+├── app/         # Expo/React Native frontend
 │   ├── src/
-│   │   ├── api/           # Lógica de consumo de APIs
-│   │   ├── components/    # Componentes organizados por dominio
-│   │   ├── contexts/      # Contextos globales (Auth, Cart, Search)
+│   │   ├── api/           # API consumption logic
+│   │   ├── components/    # Components organized by domain
+│   │   ├── contexts/      # Global contexts (Auth, Cart, Search)
 │   │   ├── hooks/         # Custom hooks
-│   │   ├── layouts/       # Layouts reutilizables
-│   │   ├── lib/           # Utilidades de autenticación y fetch
-│   │   ├── navigation/    # Navegación (Tabs, Stacks)
-│   │   ├── screens/       # Pantallas agrupadas por dominio
-│   │   ├── styles/        # Estilos globales y de formularios
-│   │   └── utils/         # Constantes, helpers y utilidades
-│   └── assets/            # Imágenes y fuentes
-├── server/      # Backend Strapi
-│   ├── config/           # Configuración de Strapi
-│   ├── data/             # Datos de ejemplo y uploads
-│   ├── src/              # Código fuente de Strapi
-│   └── scripts/          # Scripts de seed
+│   │   ├── layouts/       # Reusable layouts
+│   │   ├── lib/           # Authentication and fetch utilities
+│   │   ├── navigation/    # Navigation (Tabs, Stacks)
+│   │   ├── screens/       # Screens grouped by domain
+│   │   ├── styles/        # Global and form styles
+│   │   └── utils/         # Constants, helpers, and utilities
+│   └── assets/            # Images and fonts
+├── server/      # Strapi backend
+│   ├── config/           # Strapi configuration
+│   ├── data/             # Sample data and uploads
+│   ├── src/              # Strapi source code
+│   └── scripts/          # Seed scripts
 └── README.md
 ```
 
-## Instalación y desarrollo
+## Installation and development
 
-1. **Clonar el repositorio:**
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/its-camilo/Ecommerce.git
    cd Ecommerce
    ```
 
-2. **Instalar dependencias:**
+2. **Install dependencies:**
    ```bash
    yarn install
    cd app && yarn install
    cd ../server && yarn install
    ```
 
-3. **Configurar variables de entorno:**
-   - Edita `app/src/utils/constants.js` y actualiza `API_URL` con tu IP local para desarrollo.
+3. **Configure environment variables:**
+   - Edit `app/src/utils/constants.js` and set `API_URL` to your local IP for development.
 
-4. **Iniciar el backend (Strapi):**
+4. **Start the backend (Strapi):**
    ```bash
    yarn develop
-   # o desde la carpeta server
+   # or from the server folder
    cd server && yarn develop
    ```
 
-5. **Iniciar el frontend (Expo):**
+5. **Start the frontend (Expo):**
    ```bash
    cd app && yarn start
    ```
 
-6. **(Opcional) Poblar datos de ejemplo:**
+6. **(Optional) Seed sample data:**
    ```bash
    cd server && yarn seed:example
    ```
 
-## Accesos rápidos
+## Quick links
 
 - **Strapi Admin:** http://localhost:1337/admin
-- **Frontend Expo:** http://localhost:8081
+- **Expo frontend:** http://localhost:8081
 
-## Principales convenciones y patrones
+## Main conventions and patterns
 
-- Navegación centralizada en `src/utils/screensName.js`.
-- Todos los screens usan el layout `BasicLayout`.
-- API calls en `src/api/` y fetch autenticado con `authFetch`.
-- Contextos en `src/contexts/` y hooks personalizados en `src/hooks/`.
-- Componentes compartidos en `src/components/Shared/`.
-- Formularios con Formik + Yup.
+- Navigation is centralized in `src/utils/screensName.js`.
+- All screens use the `BasicLayout` layout.
+- API calls live in `src/api/`, with authenticated fetch through `authFetch`.
+- Contexts are in `src/contexts/` and custom hooks in `src/hooks/`.
+- Shared components are in `src/components/Shared/`.
+- Forms use Formik + Yup.
 
-## Licencia
+## License
 
-MIT
-
+MIT (see `LICENSE`).
